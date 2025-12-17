@@ -1,0 +1,13 @@
+overlay: 1.0.0
+info:
+  title: Sample Overlay Configuration
+  version: 1.0.0
+  description: "This is a sample Overlay definition to modify the Musuem api"
+extends: openapi.yaml
+actions:
+- target: $.info.description
+  update: >-
+    "This description comes from the Overlay"
+- target: $.paths['/museum-hours']
+  descript: "not a valid field(misspelled)"
+  remove: true
